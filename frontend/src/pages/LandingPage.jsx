@@ -11,9 +11,7 @@ const LandingPage = () => {
         <span className="text-orange-500">AI-Powered</span> Learning
       </h1>
 
-      <p className="text-gray-600 max-w-xl mb-6">
-        G 
-      </p>
+     
 
       <button
         onClick={() => navigate("/login")}

@@ -13,7 +13,9 @@ const Login = () => {
       localStorage.setItem("token", res.data.token);
       navigate("/dashboard");
     } catch (err) {
-      alert("Invalid email or password");
+      console.log(err.response);
+      const errorMsg = err.response?.data?.message || "Invalid email or password";
+      alert(errorMsg);
     }
   };
 

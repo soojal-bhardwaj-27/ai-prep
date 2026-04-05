@@ -16,8 +16,6 @@ import authRoutes from "./routes/auth-route.js";
 import authQuestions from "./routes/question-route.js";
 import authSessions from "./routes/session-route.js";
 
-connectDB();
-
 const app = express();
 
 const allowedOrigins = [
@@ -57,10 +55,23 @@ app.use(
   "/uploads",
   express.static(path.join(import.meta.dirname, "uploads"), {}),
 );
-app.listen(process.env.PORT, (err) => {
-  if (err) {
-    console.log(err);
-    return;
+
+const PORT = process.env.PORT || 9000;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, (err) => {
+      if (err) {
+        console.log(err);
+        return;
+      }
+      console.log(`Server running at port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server", error);
   }
-  console.log("server running at port, ", process.env.PORT);
-});
+};
+
+startServer();

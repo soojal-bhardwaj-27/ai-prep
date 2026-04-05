@@ -6,8 +6,8 @@ import Session from "../models/session-model.js";
 // @access  Private
 export const createSession = async (req, res) => {
   try {
-    const { role, experience } = req.body;
-    const userId = req.user._id; // Assuming you have a middleware setting req.user
+    const { role, experience, questions } = req.body;
+    const userId = req.user._id;
 
     // Create the session
     const session = await Session.create({
@@ -15,6 +15,13 @@ export const createSession = async (req, res) => {
       role,
       experience,
     });
+
+    if (!questions || !Array.isArray(questions)) {
+      return res.status(201).json({
+        success: true,
+        session,
+      });
+    }
 
     // Create questions and collect their IDs
     const questionDocs = await Promise.all(

@@ -18,7 +18,8 @@ const SignUp = () => {
       navigate("/login");
     } catch (error) {
       console.log(error.response);
-      alert("Signup failed");
+      const errorMsg = error.response?.data?.message || "Signup failed";
+      alert(errorMsg);
     }
   };
 
